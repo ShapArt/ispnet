@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" style={{
+  filter: 'drop-shadow(0 30px 60px rgba(0, 0, 0, 0.15))',
+  animation: 'float-up 3s ease-in-out infinite'
+}}>
+  {/* Define gradients */}
+  <defs>
+    <linearGradient id="serverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style={{ stopColor: '#e8f1ff', stopOpacity: 1 }} />
+      <stop offset="100%" style={{ stopColor: '#b3d9ff', stopOpacity: 1 }} />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style={{ stopColor: '#0066cc', stopOpacity: 1 }} />
+      <stop offset="100%" style={{ stopColor: '#0052a3', stopOpacity: 1 }} />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  {/* Background glow */}
+  <circle cx="200" cy="250" r="180" fill="url(#serverGrad)" opacity="0.3" />
+
+  {/* Main Server Unit - Left */}
+  <g transform="translate(80, 150)">
+    {/* Server housing */}
+    <rect x="0" y="0" width="90" height="160" rx="6" fill="url(#serverGrad)" stroke="#0066cc" strokeWidth="2" />
+
+    {/* Top panel */}
+    <rect x="4" y="4" width="82" height="20" rx="4" fill="#ffffff" stroke="#b3d9ff" strokeWidth="1" />
+    <text x="45" y="18" fontSize="10" fontWeight="bold" fill="#0066cc" textAnchor="middle">ISPNet</text>
+
+    {/* Server slots */}
+    <g>
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i} transform={`translate(8, ${28 + i * 30})`}>
+          <rect x="0" y="0" width="74" height="24" rx="3" fill="#e8f1ff" stroke="#80b3ff" strokeWidth="1" />
+          <circle cx="6" cy="12" r="2" fill="#0066cc" />
+          <rect x="16" y="8" width="40" height="8" rx="2" fill="#80b3ff" opacity="0.5" />
+          <circle cx="68" cy="12" r="2.5" fill="#0066cc" opacity="0.6" />
+        </g>
+      ))}
+    </g>
+
+    {/* Bottom indicators */}
+    <g>
+      <circle cx="10" cy="145" r="2.5" fill="#0066cc" filter="url(#glow)" />
+      <circle cx="30" cy="145" r="2.5" fill="#00cc99" filter="url(#glow)" />
+      <circle cx="50" cy="145" r="2" fill="#ffcc00" />
+      <circle cx="70" cy="145" r="2" fill="#e8e8e8" />
+    </g>
+  </g>
+
+  {/* Server Unit - Center (taller) */}
+  <g transform="translate(200, 120)">
+    {/* Server housing */}
+    <rect x="-45" y="0" width="90" height="200" rx="6" fill="url(#serverGrad)" stroke="#0066cc" strokeWidth="2" />
+
+    {/* Top branding */}
+    <rect x="-41" y="4" width="82" height="24" rx="4" fill="#ffffff" stroke="#b3d9ff" strokeWidth="1" />
+    <text x="0" y="22" fontSize="12" fontWeight="bold" fill="#0066cc" textAnchor="middle">ISPNet Pro</text>
+
+    {/* 6 Server slots */}
+    <g>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <g key={i} transform={`translate(-37, ${34 + i * 26})`}>
+          <rect x="0" y="0" width="74" height="22" rx="3" fill="#e8f1ff" stroke="#80b3ff" strokeWidth="1" />
+          <circle cx="6" cy="11" r="2" fill="#0066cc" />
+          <rect x="16" y="7" width="40" height="8" rx="2" fill="#80b3ff" opacity="0.5" />
+          <circle cx="68" cy="11" r="2.5" fill="#0066cc" opacity="0.6" />
+        </g>
+      ))}
+    </g>
+
+    {/* Front status lights */}
+    <g>
+      <circle cx="-30" cy="185" r="2.5" fill="#0066cc" filter="url(#glow)" />
+      <circle cx="-10" cy="185" r="2.5" fill="#00cc99" filter="url(#glow)" />
+      <circle cx="10" cy="185" r="2" fill="#ffcc00" />
+      <circle cx="30" cy="185" r="2" fill="#e8e8e8" />
+    </g>
+  </g>
+
+  {/* Server Unit - Right */}
+  <g transform="translate(320, 160)">
+    {/* Server housing */}
+    <rect x="-45" y="0" width="90" height="150" rx="6" fill="url(#serverGrad)" stroke="#0066cc" strokeWidth="2" />
+
+    {/* Top panel */}
+    <rect x="-41" y="4" width="82" height="20" rx="4" fill="#ffffff" stroke="#b3d9ff" strokeWidth="1" />
+    <text x="0" y="18" fontSize="10" fontWeight="bold" fill="#0066cc" textAnchor="middle">ISPNet</text>
+
+    {/* Server slots */}
+    <g>
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i} transform={`translate(-37, ${28 + i * 28})`}>
+          <rect x="0" y="0" width="74" height="24" rx="3" fill="#e8f1ff" stroke="#80b3ff" strokeWidth="1" />
+          <circle cx="6" cy="12" r="2" fill="#0066cc" />
+          <rect x="16" y="8" width="40" height="8" rx="2" fill="#80b3ff" opacity="0.5" />
+          <circle cx="68" cy="12" r="2.5" fill="#0066cc" opacity="0.6" />
+        </g>
+      ))}
+    </g>
+
+    {/* Bottom indicators */}
+    <g>
+      <circle cx="-30" cy="135" r="2.5" fill="#0066cc" filter="url(#glow)" />
+      <circle cx="-10" cy="135" r="2.5" fill="#00cc99" filter="url(#glow)" />
+      <circle cx="10" cy="135" r="2" fill="#ffcc00" />
+      <circle cx="30" cy="135" r="2" fill="#e8e8e8" />
+    </g>
+  </g>
+
+  {/* Network connections - subtle lines */}
+  <line x1="170" y1="240" x2="200" y2="280" stroke="#0066cc" strokeWidth="1" opacity="0.2" strokeDasharray="4,4" />
+  <line x1="230" y1="240" x2="200" y2="280" stroke="#0066cc" strokeWidth="1" opacity="0.2" strokeDasharray="4,4" />
+  <line x1="200" y1="320" x2="150" y2="350" stroke="#0066cc" strokeWidth="1" opacity="0.2" strokeDasharray="4,4" />
+  <line x1="200" y1="320" x2="250" y2="350" stroke="#0066cc" strokeWidth="1" opacity="0.2" strokeDasharray="4,4" />
+
+  {/* Bottom hub/network node */}
+  <circle cx="200" cy="380" r="35" fill="url(#serverGrad)" stroke="#0066cc" strokeWidth="2" />
+  <text x="200" y="388" fontSize="14" fontWeight="bold" fill="#0066cc" textAnchor="middle">NETWORK</text>
+
+  <style>{`
+    @keyframes float-up {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+  `}</style>
+</svg>

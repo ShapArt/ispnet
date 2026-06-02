@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" style={{
+  filter: 'drop-shadow(0 20px 50px rgba(0, 0, 0, 0.15))',
+  animation: 'float-up 3s ease-in-out infinite'
+}}>
+  <defs>
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style={{ stopColor: '#e8f1ff', stopOpacity: 1 }} />
+      <stop offset="100%" style={{ stopColor: '#c0deff', stopOpacity: 1 }} />
+    </linearGradient>
+    <linearGradient id="dataGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style={{ stopColor: '#0066cc', stopOpacity: 1 }} />
+      <stop offset="100%" style={{ stopColor: '#0052a3', stopOpacity: 1 }} />
+    </linearGradient>
+    <filter id="glowData">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  {/* Background */}
+  <circle cx="200" cy="150" r="200" fill="url(#cloudGrad)" opacity="0.2" />
+
+  {/* Large Cloud */}
+  <g transform="translate(100, 80)">
+    <path d="M 20 40 Q 10 30 20 15 Q 30 5 45 10 Q 55 2 65 15 Q 70 10 75 20 L 75 50 Q 70 60 60 65 Q 40 70 20 65 Q 10 60 10 50 Z"
+          fill="url(#cloudGrad)" stroke="#0066cc" strokeWidth="2" />
+
+    {/* Data nodes in cloud */}
+    <circle cx="25" cy="30" r="3" fill="#0066cc" filter="url(#glowData)" />
+    <circle cx="50" cy="25" r="3" fill="#0066cc" filter="url(#glowData)" />
+    <circle cx="65" cy="35" r="3" fill="#0066cc" filter="url(#glowData)" />
+    <circle cx="40" cy="45" r="3" fill="#0066cc" filter="url(#glowData)" />
+  </g>
+
+  {/* Download/Upload arrows */}
+  <g transform="translate(50, 160)">
+    {/* Download */}
+    <line x1="0" y1="0" x2="0" y2="40" stroke="#0066cc" strokeWidth="3" opacity="0.6" />
+    <polygon points="0,40 -8,28 8,28" fill="#0066cc" />
+    <text x="0" y="65" fontSize="12" fontWeight="bold" fill="#0066cc" textAnchor="middle">Вход</text>
+  </g>
+
+  <g transform="translate(350, 160)">
+    {/* Upload */}
+    <line x1="0" y1="40" x2="0" y2="0" stroke="#0066cc" strokeWidth="3" opacity="0.6" />
+    <polygon points="0,0 -8,12 8,12" fill="#0066cc" />
+    <text x="0" y="65" fontSize="12" fontWeight="bold" fill="#0066cc" textAnchor="middle">Выход</text>
+  </g>
+
+  {/* Data centers connected */}
+  <g transform="translate(200, 220)">
+    {/* Left DC */}
+    <rect x="-40" y="-20" width="30" height="30" rx="4" fill="url(#dataGrad)" stroke="#ffffff" strokeWidth="2" />
+    <text x="-25" y="0" fontSize="10" fontWeight="bold" fill="#ffffff" textAnchor="middle">DC1</text>
+
+    {/* Center connection */}
+    <line x1="-10" y1="0" x2="10" y2="0" stroke="#0066cc" strokeWidth="2" />
+    <circle cx="0" cy="0" r="3" fill="#00cc99" filter="url(#glowData)" />
+
+    {/* Right DC */}
+    <rect x="10" y="-20" width="30" height="30" rx="4" fill="url(#dataGrad)" stroke="#ffffff" strokeWidth="2" />
+    <text x="25" y="0" fontSize="10" fontWeight="bold" fill="#ffffff" textAnchor="middle">DC2</text>
+  </g>
+
+  <style>{`
+    @keyframes float-up {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+  `}</style>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" style={{
+  filter: 'drop-shadow(0 25px 55px rgba(0, 0, 0, 0.15))',
+  animation: 'float-up 3s ease-in-out infinite'
+}}>
+  <defs>
+    <radialGradient id="nodeGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style={{ stopColor: '#66b3ff', stopOpacity: 1 }} />
+      <stop offset="100%" style={{ stopColor: '#0066cc', stopOpacity: 1 }} />
+    </radialGradient>
+    <linearGradient id="pathGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style={{ stopColor: '#0066cc', stopOpacity: 0.3 }} />
+      <stop offset="100%" style={{ stopColor: '#80b3ff', stopOpacity: 0.6 }} />
+    </linearGradient>
+    <filter id="glow2">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="pulseFilter">
+      <feGaussianBlur stdDeviation="1" result="coloredBlur"/>
+    </filter>
+  </defs>
+
+  {/* Background glow */}
+  <circle cx="200" cy="200" r="200" fill="url(#nodeGrad)" opacity="0.1" />
+
+  {/* Network topology - nodes */}
+  {/* Central Hub */}
+  <circle cx="200" cy="200" r="25" fill="url(#nodeGrad)" stroke="#ffffff" strokeWidth="3" filter="url(#glow2)" />
+  <text x="200" y="210" fontSize="14" fontWeight="bold" fill="#ffffff" textAnchor="middle">HUB</text>
+
+  {/* Top nodes */}
+  <line x1="200" y1="225" x2="200" y2="80" stroke="url(#pathGrad)" strokeWidth="2" />
+  <circle cx="200" cy="60" r="18" fill="url(#nodeGrad)" stroke="#ffffff" strokeWidth="2" />
+  <text x="200" y="68" fontSize="11" fontWeight="bold" fill="#ffffff" textAnchor="middle">DC</text>
+
+  {/* Top-left node */}
+  <line x1="175" y1="215" x2="80" y2="120" stroke="url(#pathGrad)" strokeWidth="2" />
+  <circle cx="65" cy="100" r="18" fill="url(#nodeGrad)" stroke="#ffffff" strokeWidth="2" />
+  <text x="65" y="108" fontSize="10" fontWeight="bold" fill="#ffffff" textAnchor="middle">N1</text>
+
+  {/* Top-right node */}
+  <line x1="225" y1="215" x2="320" y2="120" stroke="url(#pathGrad)" strokeWidth="2" />
+  <circle cx="335" cy="100" r="18" fill="url(#nodeGrad)" stroke="#ffffff" strokeWidth="2" />
+  <text x="335" y="108" fontSize="10" fontWeight="bold" fill="#ffffff" textAnchor="middle">N2</text>
+
+  {/* Bottom-left node */}
+  <line x1="175" y1="225" x2="80" y2="280" stroke="url(#pathGrad)" strokeWidth="2" />
+  <circle cx="65" cy="300" r="18" fill="url(#nodeGrad)" stroke="#ffffff" strokeWidth="2" />
+  <text x="65" y="308" fontSize="10" fontWeight="bold" fill="#ffffff" textAnchor="middle">N3</text>
+
+  {/* Bottom-right node */}
+  <line x1="225" y1="225" x2="320" y2="280" stroke="url(#pathGrad)" strokeWidth="2" />
+  <circle cx="335" cy="300" r="18" fill="url(#nodeGrad)" stroke="#ffffff" strokeWidth="2" />
+  <text x="335" y="308" fontSize="10" fontWeight="bold" fill="#ffffff" textAnchor="middle">N4</text>
+
+  {/* Bottom node */}
+  <line x1="200" y1="225" x2="200" y2="340" stroke="url(#pathGrad)" strokeWidth="2" />
+  <circle cx="200" cy="360" r="18" fill="url(#nodeGrad)" stroke="#ffffff" strokeWidth="2" />
+  <text x="200" y="368" fontSize="10" fontWeight="bold" fill="#ffffff" textAnchor="middle">GW</text>
+
+  {/* Animated data pulses */}
+  <g>
+    <circle cx="200" cy="200" r="3" fill="#00cc99" filter="url(#glow2)">
+      <animate attributeName="r" values="3;25;3" dur="3s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="1;0;1" dur="3s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  {/* Status indicators */}
+  <g transform="translate(50, 50)">
+    <circle cx="0" cy="0" r="4" fill="#00cc99" filter="url(#glow2)" />
+    <text x="12" y="5" fontSize="11" fill="#0066cc" fontWeight="600">99.95% Availability</text>
+  </g>
+
+  <g transform="translate(50, 360)">
+    <circle cx="0" cy="0" r="4" fill="#0066cc" filter="url(#glow2)" />
+    <text x="12" y="5" fontSize="11" fill="#0066cc" fontWeight="600">Active Monitoring</text>
+  </g>
+
+  <style>{`
+    @keyframes float-up {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+  `}</style>
+</svg>

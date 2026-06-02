@@ -1,0 +1,12 @@
+<svg width="900" height="560" viewBox="0 0 900 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" height="560" rx="32" fill="#0B1020"/>
+<defs><linearGradient id="a" x1="80" y1="60" x2="820" y2="500"><stop stop-color="#7C5CFF"/><stop offset="1" stop-color="#00D4FF"/></linearGradient></defs>
+<g stroke="rgba(255,255,255,.12)"><path d="M80 90h740M80 170h740M80 250h740M80 330h740M80 410h740M80 490h740"/><path d="M120 60v460M250 60v460M380 60v460M510 60v460M640 60v460M770 60v460"/></g>
+<path d="M122 392C209 272 264 188 374 212C468 232 474 78 602 122C711 159 709 321 810 315" stroke="url(#a)" stroke-width="18" stroke-linecap="round" opacity=".8"/>
+<circle cx="122" cy="392" r="17" fill="#00FFA3"/><circle cx="374" cy="212" r="17" fill="#00FFA3"/><circle cx="602" cy="122" r="17" fill="#00FFA3"/><circle cx="810" cy="315" r="17" fill="#00FFA3"/>
+<g fill="#fff" font-family="Inter,Arial" font-size="22" font-weight="700">
+<text x="92" y="452">ЮЗАО</text><text x="340" y="188">ЦАО</text><text x="570" y="96">САО</text><text x="760" y="370">ВАО</text>
+</g>
+<text x="64" y="50" fill="#F4F7FB" font-family="Inter,Arial" font-size="34" font-weight="800">Карта покрытия ISPNet</text>
+<text x="64" y="522" fill="#93A4BB" font-family="Inter,Arial" font-size="18">схема зон подключения для учебного проекта: не является реальной картой сети</text>
+</svg>

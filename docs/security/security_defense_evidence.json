@@ -1,0 +1,160 @@
+{
+  "started": "2026-05-25 19:42:32 ",
+  "jwt_header": {
+    "alg": "HS256",
+    "typ": "JWT"
+  },
+  "jwt_payload": {
+    "iss": "ispnet",
+    "aud": "ispnet-web",
+    "sub": "1c703004-29b4-442b-9e83-4abf2fed63e1",
+    "roles": [
+      "admin"
+    ],
+    "iat": 1779727352,
+    "exp": 1779729152,
+    "typ": "access"
+  },
+  "password_rows": [
+    {
+      "email": "admin@isp.local",
+      "algorithm": "2a",
+      "cost": "06",
+      "bcrypt_salt": "o0bBq1ualz3PQFPkWwwAa.",
+      "hash_length": "60",
+      "masked_hash": "$2a$06$...zJIxiNzm"
+    },
+    {
+      "email": "engineer@isp.local",
+      "algorithm": "2a",
+      "cost": "06",
+      "bcrypt_salt": "qYpL5Xwr7q7Qh3ctrNTqKu",
+      "hash_length": "60",
+      "masked_hash": "$2a$06$...aIdJ5vx2"
+    },
+    {
+      "email": "ivanov@isp.local",
+      "algorithm": "2a",
+      "cost": "06",
+      "bcrypt_salt": "6rIrlkS/JaCcQf40vIjjVu",
+      "hash_length": "60",
+      "masked_hash": "$2a$06$...wESuPlLK"
+    },
+    {
+      "email": "operator@isp.local",
+      "algorithm": "2a",
+      "cost": "06",
+      "bcrypt_salt": "dkzazw5usE.6le2M/xbmMO",
+      "hash_length": "60",
+      "masked_hash": "$2a$06$...N8LGQXSW"
+    }
+  ],
+  "refresh_rows": [
+    {
+      "email": "admin@isp.local",
+      "token_hash_length": "64",
+      "masked_refresh_hash": "2732a66e7581...dd329420",
+      "revoked": "false",
+      "expires_at": "2026-06-08 16:42"
+    },
+    {
+      "email": "admin@isp.local",
+      "token_hash_length": "64",
+      "masked_refresh_hash": "6cbe3c31c145...ebdbc5ea",
+      "revoked": "false",
+      "expires_at": "2026-06-08 14:11"
+    },
+    {
+      "email": "admin@isp.local",
+      "token_hash_length": "64",
+      "masked_refresh_hash": "c29655d31eb8...4995f648",
+      "revoked": "false",
+      "expires_at": "2026-06-08 12:32"
+    }
+  ],
+  "rbac": {
+    "no_token_customers": 401,
+    "customer_audit": 403,
+    "operator_security_permissions": 403,
+    "operator_delete_customer": 403
+  },
+  "audit": {
+    "create_status": 201,
+    "patch_status": 200,
+    "rows": [
+      {
+        "action": "update",
+        "entity": "crm.customer",
+        "entity_id": "2269d323-b74e-4770-806f-a3d09a7bb7cf",
+        "actor_user_id": "628c98a9-6369-4667-9e21-3363dc42a3c7",
+        "created_at": "2026-05-25 16:42:33"
+      },
+      {
+        "action": "update",
+        "entity": "crm.customer",
+        "entity_id": "2269d323-b74e-4770-806f-a3d09a7bb7cf",
+        "actor_user_id": "628c98a9-6369-4667-9e21-3363dc42a3c7",
+        "created_at": "2026-05-25 16:42:33"
+      },
+      {
+        "action": "create",
+        "entity": "crm.customer",
+        "entity_id": "2269d323-b74e-4770-806f-a3d09a7bb7cf",
+        "actor_user_id": "628c98a9-6369-4667-9e21-3363dc42a3c7",
+        "created_at": "2026-05-25 16:42:33"
+      },
+      {
+        "action": "insert",
+        "entity": "crm.customer",
+        "entity_id": "2269d323-b74e-4770-806f-a3d09a7bb7cf",
+        "actor_user_id": "628c98a9-6369-4667-9e21-3363dc42a3c7",
+        "created_at": "2026-05-25 16:42:33"
+      },
+      {
+        "action": "create",
+        "entity": "crm.customer",
+        "entity_id": "e5ab9dd8-1450-452f-a673-9ec3c86cc0b7",
+        "actor_user_id": "628c98a9-6369-4667-9e21-3363dc42a3c7",
+        "created_at": "2026-05-25 12:32:53"
+      }
+    ]
+  },
+  "constraints": {
+    "check": {
+      "returncode": "1",
+      "stdout": "",
+      "stderr": "ERROR:  new row for relation \"payment\" violates check constraint \"payment_amount_check\"\nDETAIL:  Failing row contains (4593b25d-5558-4ad6-bf3c-d6d6b53fd4bf, d47f2d9a-81e1-4e02-8852-d6fb1de6522f, null, 2026-05-25 16:42:34.269656+00, -10.00, card, null, null, 2026-05-25 16:42:34.269656+00).",
+      "passed": "yes"
+    },
+    "fk": {
+      "returncode": "1",
+      "stdout": "",
+      "stderr": "ERROR:  insert or update on table \"ticket\" violates foreign key constraint \"ticket_customer_id_fkey\"\nDETAIL:  Key (customer_id)=(00000000-0000-0000-0000-000000000000) is not present in table \"customer\".",
+      "passed": "yes"
+    }
+  },
+  "xss": {
+    "status": 201,
+    "rows": [
+      {
+        "full_name": "<script>alert('xss')</script>",
+        "status": "new",
+        "created_at": "2026-05-25 16:42:34"
+      },
+      {
+        "full_name": "<script>alert('xss')</script>",
+        "status": "new",
+        "created_at": "2026-05-25 14:11:47"
+      }
+    ]
+  },
+  "images": [
+    "docs\\security\\security_attack_matrix.png",
+    "docs\\security\\security_audit_trail.png",
+    "docs\\security\\security_db_constraints.png",
+    "docs\\security\\security_jwt_refresh.png",
+    "docs\\security\\security_password_hashes.png",
+    "docs\\security\\security_rbac_403.png",
+    "docs\\security\\security_xss_payload.png"
+  ]
+}

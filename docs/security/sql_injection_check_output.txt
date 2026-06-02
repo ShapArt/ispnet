@@ -1,0 +1,22 @@
+﻿SQL injection security check
+Started: 2026-05-25 20:55:49 +03:00
+API base: http://localhost:8000
+
+[PASS] Backend is alive: GET /api/health -> HTTP 200
+[PASS] Login SQLi is rejected: POST /api/auth/login -> HTTP 401
+       Payload email: admin@isp.local' OR '1'='1' --
+[PASS] Control admin login works: POST /api/auth/login -> HTTP 200
+[PASS] Customer search SQLi is treated as text: GET /api/customers?q=... -> HTTP 200, total=0
+       Payload q: ' OR 1=1 --
+[PASS] SQL command inside public lead field did not execute: POST /api/public/leads -> HTTP 201
+       Payload full_name: Ivan'); DROP TABLE crm.customer; --
+[PASS] crm.customer exists after check, rows before/after: 108/108
+[PASS] crm.lead_request exists after check, rows before/after: 73/74
+
+Finished: 2026-05-25 20:55:52 +03:00
+Result: PASS
+
+Burp Repeater hint:
+1. POST http://localhost:8000/api/auth/login
+2. Body: {"email":"admin@isp.local' OR '1'='1' --","password":"wrong-password"}
+3. Expected: HTTP 401/422, token is not issued.

@@ -1,0 +1,55 @@
+name: ispnet
+
+services:
+  db:
+    image: postgres:16
+    container_name: ispnet_pg
+    environment:
+      POSTGRES_USER: isp
+      POSTGRES_PASSWORD: isp
+      POSTGRES_DB: ispdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U isp -d ispdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+    container_name: ispnet_api
+    environment:
+      DATABASE_URL: postgresql+psycopg://isp:isp@db:5432/ispdb
+      JWT_SECRET: change_me_in_env
+      JWT_ISSUER: ispnet
+      JWT_AUDIENCE: ispnet-web
+      ACCESS_TOKEN_MINUTES: "30"
+      REFRESH_TOKEN_DAYS: "14"
+      CORS_ORIGINS: "http://localhost:3000,http://localhost:3001"
+      LOG_LEVEL: "INFO"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    container_name: ispnet_web
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+      - "3001:3000"
+
+volumes:
+  pgdata:

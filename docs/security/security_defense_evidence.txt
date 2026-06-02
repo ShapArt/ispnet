@@ -1,0 +1,12 @@
+Security defense evidence
+Started: 2026-05-25 19:42:32
+JWT roles: ['admin']
+Password hashes checked: 4
+Refresh hash rows checked: 3
+RBAC no-token/customers: HTTP 401
+RBAC customer/audit: HTTP 403
+RBAC operator/admin-delete: HTTP 403
+CHECK constraint rejected invalid payment: rc=1
+FK constraint rejected orphan ticket: rc=1
+Audit create/patch statuses: HTTP 201/200
+XSS payload public lead status: HTTP 201
